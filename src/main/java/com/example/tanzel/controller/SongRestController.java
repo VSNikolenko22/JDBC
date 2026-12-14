@@ -1,7 +1,7 @@
 package com.example.tanzel.controller;
 
-import com.example.tanzel.model.Book;
-import com.example.tanzel.repository.BookRepository;
+import com.example.tanzel.model.Song;
+import com.example.tanzel.repository.SongRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,31 +17,31 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/books")
-public class BookRestController {
-    private final BookRepository repository;
+@RequestMapping("/api/songs")
+public class SongRestController {
+    private final SongRepository repository;
 
-    public BookRestController(BookRepository repository) {
+    public SongRestController(SongRepository repository) {
         this.repository = repository;
     }
 
     @GetMapping
-    public List<Book> findAll() { return repository.findAll(); }
+    public List<Song> findAll() { return repository.findAll(); }
 
     @GetMapping("/{id}")
-    public Book findById(@PathVariable long id) {
+    public Song findById(@PathVariable long id) {
         return repository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Book create(@RequestBody Book book) { return repository.save(book); }
+    public Song create(@RequestBody Song song) { return repository.save(song); }
 
     @PutMapping("/{id}")
-    public Book update(@PathVariable long id, @RequestBody Book book) {
-        book.setId(id);
-        if (!repository.update(book)) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        return book;
+    public Song update(@PathVariable long id, @RequestBody Song song) {
+        song.setId(id);
+        if (!repository.update(song)) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        return song;
     }
 
     @DeleteMapping("/{id}")

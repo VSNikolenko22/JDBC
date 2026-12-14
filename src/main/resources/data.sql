@@ -1,6 +1,6 @@
-INSERT INTO books (title, author, publication_year, price) VALUES
-('Под игото', 'Иван Вазов', 1894, 18.90),
-('Бай Ганьо', 'Алеко Константинов', 1895, 14.50),
-('Тютюн', 'Димитър Димов', 1951, 24.00),
-('Железният светилник', 'Димитър Талев', 1952, 21.90),
-('Време разделно', 'Антон Дончев', 1964, 19.90);
+INSERT INTO songs (title, performer, genre, duration_seconds) VALUES
+('Smells Like Teen Spirit', 'Nirvana', 'Grunge', 301),
+('Come As You Are', 'Nirvana', 'Grunge', 219),
+('Change (In the House of Flies)', 'Deftones', 'Alternative metal', 299),
+('My Own Summer (Shove It)', 'Deftones', 'Alternative metal', 214),
+('Be Quiet and Drive (Far Away)', 'Deftones', 'Alternative metal', 321);

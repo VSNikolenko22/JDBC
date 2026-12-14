@@ -1,13 +1,11 @@
 package com.example.tanzel;
 
-import com.example.tanzel.model.Book;
-import com.example.tanzel.repository.BookRepository;
+import com.example.tanzel.model.Song;
+import com.example.tanzel.repository.SongRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
-
-import java.math.BigDecimal;
 
 @SpringBootApplication
 public class TanzelApplication {
@@ -17,19 +15,18 @@ public class TanzelApplication {
 	}
 
 	@Bean
-	CommandLineRunner demonstrateJdbc(BookRepository repository) {
+	CommandLineRunner demonstrateJdbc(SongRepository repository) {
 		return args -> {
 			System.out.println("=== Демонстрация на JDBC операциите ===");
-			System.out.println("Всички книги: " + repository.findAll());
-			repository.findById(1).ifPresent(book -> System.out.println("Търсене по ID: " + book));
-			Book temporary = repository.save(new Book(null, "Временна книга", "Автор за демонстрация", 2024,
-					new BigDecimal("9.99")));
+			System.out.println("Всички песни: " + repository.findAll());
+			repository.findById(1).ifPresent(song -> System.out.println("Търсене по ID: " + song));
+			Song temporary = repository.save(new Song(null, "Временна песен", "Изпълнител за демонстрация", "Поп", 120));
 			System.out.println("Добавен запис: " + temporary);
-			temporary.setPrice(new BigDecimal("11.50"));
+			temporary.setDurationSeconds(130);
 			repository.update(temporary);
 			System.out.println("Променен запис: " + repository.findById(temporary.getId()).orElseThrow());
 			repository.deleteById(temporary.getId());
-			System.out.println("Изтрит е демонстрационният запис с ID " + temporary.getId());
+			System.out.println("Изтрита е демонстрационната песен с ID " + temporary.getId());
 			System.out.println("========================================");
 		};
 	}

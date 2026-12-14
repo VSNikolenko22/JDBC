@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Книжен каталог</title>
+    <title>Музикална колекция</title>
     <style>
         :root { color-scheme:dark; --ink:#eff5df; --muted:#a3ad91; --line:#343b2a; --lime:#c8ff00; --panel:#151912; --deep:#0b0d0a; }
         * { box-sizing:border-box } body { margin:0; background:radial-gradient(ellipse at 50% -25%,#293516 0%,var(--deep) 56%); color:var(--ink); font:16px/1.5 system-ui,Segoe UI,sans-serif; min-height:100vh }
@@ -29,35 +29,35 @@
 <body>
 <main class="wrap">
     <header>
-        <div><h1>Книжен каталог</h1></div>
-        <a class="button" th:href="@{/books/new}">＋ Добави книга</a>
+        <div><h1>Музикална колекция</h1></div>
+        <a class="button" th:href="@{/songs/new}">＋ Добави песен</a>
     </header>
     <div class="notice" th:if="${message}" th:text="${message}"></div>
     <section class="card">
         <div class="toolbar">
-            <form class="search" th:action="@{/books}" method="get">
-                <input type="search" name="q" placeholder="Търсене по заглавие или автор…" th:value="${q}">
+            <form class="search" th:action="@{/songs}" method="get">
+                <input type="search" name="q" placeholder="Търсене по заглавие, изпълнител или жанр…" th:value="${q}">
                 <button class="button secondary" type="submit">Търси</button>
             </form>
-            <span class="sub" th:text="|Брой книги: ${#lists.size(books)}|">Брой книги</span>
+            <span class="sub" th:text="|Брой песни: ${#lists.size(songs)}|">Брой песни</span>
         </div>
-        <div class="table-wrap" th:if="${!#lists.isEmpty(books)}">
+        <div class="table-wrap" th:if="${!#lists.isEmpty(songs)}">
             <table>
-                <thead><tr><th>№</th><th>Заглавие</th><th>Автор</th><th>Година</th><th>Цена</th><th>Действия</th></tr></thead>
+                <thead><tr><th>№</th><th>Заглавие</th><th>Изпълнител</th><th>Жанр</th><th>Продължителност</th><th>Действия</th></tr></thead>
                 <tbody>
-                <tr th:each="book : ${books}">
-                    <td th:text="${book.id}"></td><td><strong th:text="${book.title}"></strong></td>
-                    <td th:text="${book.author}"></td><td th:text="${book.publicationYear}"></td>
-                    <td th:text="|${#numbers.formatDecimal(book.price, 1, 2)} лв.|"></td>
-                    <td><div class="actions"><a class="button secondary" th:href="@{/books/{id}/edit(id=${book.id})}">Редакция</a>
-                        <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post" onsubmit="return confirm('Да изтрия ли тази книга?')">
+                <tr th:each="song : ${songs}">
+                    <td th:text="${song.id}"></td><td><strong th:text="${song.title}"></strong></td>
+                    <td th:text="${song.performer}"></td><td th:text="${song.genre}"></td>
+                    <td th:text="|${song.durationSeconds} сек.|"></td>
+                    <td><div class="actions"><a class="button secondary" th:href="@{/songs/{id}/edit(id=${song.id})}">Редакция</a>
+                        <form th:action="@{/songs/{id}/delete(id=${song.id})}" method="post" onsubmit="return confirm('Да изтрия ли тази песен?')">
                             <button class="delete" type="submit">Изтрий</button>
                         </form></div></td>
                 </tr>
                 </tbody>
             </table>
         </div>
-        <div class="empty" th:if="${#lists.isEmpty(books)}">Няма намерени книги. Добавете първата книга в каталога.</div>
+        <div class="empty" th:if="${#lists.isEmpty(songs)}">Няма намерени песни. Добавете първата песен в колекцията.</div>
     </section>
 </main>
 </body>
